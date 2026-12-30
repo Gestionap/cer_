@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CERplus | Más ahorro y orden para tus consorcios</title>
+  <meta name="description" content="Todo en un solo servicio a bajo costo y en cuotas fijas. Hasta un 30% de ahorro con Red de Prevención y OCTONAR incluidos." />
+
+  <!-- Tipografía Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            mac: {
+              bg: '#f0f0f0',
+              ink: '#1D1D1F',
+              muted: '#55555A',
+              line: 'rgba(0, 0, 0, 0.08)',
+            },
+            cer: {
+              blue: '#0A5FA3',
+              sky: '#2FA4DB',
+              cyan: '#4CE0F5',
+              deep: '#083254',
+              navy: '#06182b',
+              soft: '#EAF5FC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cards blancas sobre #f0f0f0 */
+    .white-card {
+      border-radius: 30px;
+      background: #fff;
+      box-shadow: 10px 10px 10px #bebebe,
+                  -10px -4px 10px #dddd;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .white-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 14px 14px 16px #b5b5b5,
+                  -12px -6px 14px #e5e5e5;
+    }
+    .icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #EAF5FC 0%, #dbeefa 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    /* Animación flotante suave para la imagen del hero */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: float 4.5s ease-in-out infinite;
+    }
+    /* Convierte logos SVG oscuros a blanco puro */
+    .logo-white {
+      filter: brightness(0) invert(1);
+    }
+  </style>
+</head>
+<body class="bg-mac-bg text-mac-ink font-sans antialiased overflow-x-hidden selection:bg-cer-sky selection:text-white">
+
+  <!-- Definición global del degradé para los íconos SVG -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <linearGradient id="cerIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#2FA4DB" />
+        <stop offset="100%" stop-color="#0A5FA3" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ==================== MENÚ SUPERIOR (NAVBAR) ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-mac-line shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <!-- Izquierda: Logo Gestionar -->
+      <a href="#" class="flex items-center shrink-0">
+        <img
+          src="https://redcomsa.com.ar/img/logo-gestionar.svg"
+          alt="Gestionar"
+          class="h-6 sm:h-8 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Derecha: Enlaces -->
+      <nav class="flex items-center gap-3 sm:gap-6 shrink-0">
+        <a href="#incluye" class="whitespace-nowrap text-[12px] sm:text-sm font-medium text-mac-ink hover:text-cer-blue transition-colors">
+          Qué incluye CERplus
+        </a>
+        <a href="#contacto" class="whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-full bg-cer-blue hover:bg-cer-deep text-white text-[12px] sm:text-sm font-semibold transition-all shadow-sm">
+          Contactanos
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO 100% FULL WIDTH CON WAVES ANIMADAS ==================== -->
+  <section class="relative w-full min-h-[520px] lg:min-h-[580px] flex items-center overflow-hidden bg-gradient-to-r from-[#188ED8] via-[#1280CB] to-[#0A5FA3]">
+
+    <!-- Canvas JS: Ondas animadas de fondo -->
+    <canvas id="wavesCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Brillos sutiles para profundidad -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-cyan-300/15 blur-3xl pointer-events-none"></div>
+
+    <!-- Contenido -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-8 pb-16 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+
+        <!-- Texto: Abajo y centrado en mobile (order-2), Izquierda en desktop (lg:order-1) -->
+        <div class="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left space-y-5 lg:space-y-6">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <img
+              src="https://redcomsa.com.ar/img/logo-cerplus.svg"
+              alt="cerplus"
+              class="h-10 sm:h-12 lg:h-14 w-auto object-contain logo-white"
+            />
+            <span class="inline-block px-3.5 py-1 rounded-full bg-cer-navy/60 border border-cer-cyan/50 text-cer-cyan text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
+              Hasta un 30% de ahorro
+            </span>
+          </div>
+
+          <div class="space-y-3 lg:space-y-4">
+            <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.1] lg:leading-[1.08] tracking-[-0.025em] text-white">
+              Más ahorro y orden<br />
+              para <span class="text-cer-cyan">tus consorcios</span>
+            </h1>
+
+            <p class="text-[15px] sm:text-lg text-white/90 leading-relaxed max-w-md lg:max-w-xl mx-auto lg:mx-0 font-normal">
+              Todo en un solo servicio a <strong>bajo costo</strong> y en <strong>cuotas fijas</strong>, con Red de Prevención y OCTONAR incluidos.
+            </p>
+          </div>
+
+          <!-- Pills clave del flyer -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold backdrop-blur-sm">
+              Ahorro
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold backdrop-blur-sm">
+              Bajo costo
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold backdrop-blur-sm">
+              Cuotas fijas
+            </span>
+          </div>
+
+          <!-- Dos botones CTA: ancla a servicios y ancla al formulario -->
+          <div class="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a href="#incluye" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-cer-soft text-mac-ink font-semibold text-sm transition-all shadow-lg hover:-translate-y-0.5">
+              Qué incluye el servicio ↓
+            </a>
+            <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/60 font-semibold text-sm transition-all backdrop-blur-sm hover:-translate-y-0.5">
+              Solicitá una propuesta →
+            </a>
+          </div>
+        </div>
+
+        <!-- Imagen flotante: Arriba en mobile (order-1), Derecha en desktop (lg:order-2) -->
+        <div class="order-1 lg:order-2 lg:col-span-5 flex items-center justify-center">
+          <!-- TODO (OPCIONAL): Si subís la versión aislada de Gerardo con las órbitas, reemplazá este src -->
+          <img
+            src="https://redcomsa.com.ar/img/cer_img_lp.webp"
+            alt="CERplus - Más ahorro y orden para tus consorcios"
+            class="w-full max-w-[460px] sm:max-w-[530px] lg:max-w-[750px] h-auto object-contain drop-shadow-2xl animate-float select-none pointer-events-none"
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ¿POR QUÉ CONVIENE CERplus? ==================== -->
+  <section class="relative z-20 w-full px-4 sm:px-6 lg:px-10 -mt-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="white-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div class="lg:col-span-6 space-y-2 text-center lg:text-left">
+          <h2 class="text-2xl sm:text-[28px] font-bold tracking-tight text-mac-ink">
+            ¿Por qué conviene CERplus?
+          </h2>
+          <p class="text-[14px] sm:text-[15px] text-mac-muted leading-relaxed">
+            Simplificá la gestión integral de tus consorcios, garantizá el cumplimiento normativo y convertí gastos grandes en cuotas fijas y accesibles.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+          <!-- Cumplimiento normativo (Documento) -->
+          <div class="rounded-2xl bg-[#f5f7f9] p-4 sm:p-5 text-center border border-slate-200/60 flex flex-row sm:flex-col items-center justify-center gap-3 sm:gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <line x1="10" y1="9" x2="8" y2="9"/>
+            </svg>
+            <div class="text-[13px] font-semibold text-mac-ink leading-snug text-left sm:text-center">Cumplimiento<br class="hidden sm:block" /> normativo</div>
+          </div>
+
+          <!-- Previsibilidad financiera (Chart subiendo) -->
+          <div class="rounded-2xl bg-[#f5f7f9] p-4 sm:p-5 text-center border border-slate-200/60 flex flex-row sm:flex-col items-center justify-center gap-3 sm:gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+              <polyline points="16 7 22 7 22 13"/>
+            </svg>
+            <div class="text-[13px] font-semibold text-mac-ink leading-snug text-left sm:text-center">Previsibilidad<br class="hidden sm:block" /> financiera</div>
+          </div>
+
+          <!-- Aliado técnico 24/7 (Helpdesk) -->
+          <div class="rounded-2xl bg-[#f5f7f9] p-4 sm:p-5 text-center border border-slate-200/60 flex flex-row sm:flex-col items-center justify-center gap-3 sm:gap-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+              <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+            <div class="text-[13px] font-semibold text-mac-ink leading-snug text-left sm:text-center">Aliado técnico<br class="hidden sm:block" /> 24/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUÉ INCLUYE EL SERVICIO (CARDS BLANCAS + ÍCONOS DEGRADÉ) ==================== -->
+  <section id="incluye" class="w-full pt-14 sm:pt-20 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-10 bg-mac-bg scroll-mt-16">
+    <div class="max-w-7xl mx-auto space-y-8 sm:space-y-10">
+
+      <div class="px-1 text-center sm:text-left">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight uppercase text-mac-ink">
+          Qué incluye el servicio.
+        </h2>
+      </div>
+
+      <!-- Grilla 2x2 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-stretch">
+
+        <!-- CARD 1: Trámites y normativas (Documento) -->
+        <div class="white-card p-6 sm:p-10 flex flex-col">
+          <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+            <div class="icon-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <line x1="10" y1="9" x2="8" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-bold tracking-tight text-mac-ink">
+              Trámites y normativas
+            </h3>
+          </div>
+          <ul class="mt-6 space-y-3.5 text-[14px] sm:text-[15px] text-mac-ink">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Altas / Bajas / Renovaciones RPA/RPAC.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Vinculación AGIP.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Registro de Empleadores.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Declaración Jurada Anual.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>RSU.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CARD 2: Seguridad Edilicia (Edificios) -->
+        <div class="white-card p-6 sm:p-10 flex flex-col">
+          <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+            <div class="icon-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="10" height="20" rx="2"/>
+                <path d="M14 8h4a2 2 0 0 1 2 2v12h-6"/>
+                <line x1="8" y1="6" x2="10" y2="6"/>
+                <line x1="8" y1="10" x2="10" y2="10"/>
+                <line x1="8" y1="14" x2="10" y2="14"/>
+                <line x1="9" y1="22" x2="9" y2="18"/>
+                <line x1="17" y1="12" x2="17" y2="12.01"/>
+                <line x1="17" y1="16" x2="17" y2="16.01"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-bold tracking-tight text-mac-ink">
+              Seguridad Edilicia
+            </h3>
+          </div>
+          <ul class="mt-6 space-y-3.5 text-[14px] sm:text-[15px] text-mac-ink">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Certificación Ley 6116.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Informe técnico anual de fachadas.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Medición de puesta a tierra.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Instalación de jabalina.</span>
+            </li>
+            <li class="flex items-center gap-3 pt-1">
+              <span class="w-5 h-5 rounded-full bg-cer-blue text-white flex items-center justify-center text-[10px] font-bold shrink-0">●</span>
+              <a href="#red-prevencion" class="font-semibold text-cer-deep hover:text-cer-blue transition-colors">
+                Red de prevención
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CARD 3: Mantenimiento y Obleas (QR) -->
+        <div class="white-card p-6 sm:p-10 flex flex-col">
+          <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+            <div class="icon-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <path d="M14 14h3v3h-3z"/>
+                <path d="M18 18h3v3h-3z"/>
+                <path d="M21 14v.01"/>
+                <path d="M14 21h.01"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-bold tracking-tight text-mac-ink">
+              Mantenimiento y Obleas
+            </h3>
+          </div>
+          <ul class="mt-6 space-y-3.5 text-[14px] sm:text-[15px] text-mac-ink">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Obleas: Ascensores, Térmicas e Incendio.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Cambio de mantenedores.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Guarda de archivos.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CARD 4: Para el administrador (Avatar) -->
+        <div class="white-card p-6 sm:p-10 flex flex-col">
+          <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+            <div class="icon-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="url(#cerIconGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-2xl font-bold tracking-tight text-mac-ink">
+              Para el administrador
+            </h3>
+          </div>
+          <ul class="mt-6 space-y-3.5 text-[14px] sm:text-[15px] text-mac-ink">
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Renovación de matrícula.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Seguro RC Profesional.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Curso renovación de matrícula CABA.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-5 h-5 rounded-full bg-cer-sky/15 text-cer-blue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span>Capacitaciones permanentes.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BANNER OCTONAR INCLUIDO ==================== -->
+  <section class="w-full pt-0 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-mac-bg">
+    <div class="max-w-7xl mx-auto">
+      <div class="relative overflow-hidden rounded-[28px] bg-white border border-slate-200/80 shadow-lg p-6 sm:p-8 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <!-- Acento lateral naranja sutil -->
+        <div class="hidden md:block absolute inset-y-0 left-0 w-2 bg-gradient-to-b from-[#FF8A3D] to-[#F25C05]"></div>
+
+        <!-- Izquierda: Logo + copy -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5 sm:pl-2">
+          <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#FFF3EB] border border-[#FFD8BF] flex items-center justify-center p-2.5">
+            <!-- TODO: REEMPLAZAR src POR LA URL REAL DEL ISOLOGO DE OCTONAR (SVG o PNG sin fondo) -->
+            <img
+              src="https://redcomsa.com.ar/img/isologo_octonar.svg"
+              alt="octonar"
+              class="w-full h-full object-contain"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+              <span class="text-xl sm:text-2xl font-bold tracking-tight text-mac-ink">
+                octonar
+              </span>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-cer-soft border border-cer-sky/30 text-cer-blue text-[11px] font-bold uppercase tracking-wider">
+                Incluido en CERplus
+              </span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-mac-muted max-w-xl leading-relaxed">
+              <strong class="text-mac-ink">App gratuita de gestión de edificios.</strong> Todo el historial técnico, vencimientos y documentación de tus consorcios en un solo lugar, 24/7.
+            </p>
+          </div>
+        </div>
+
+        <!-- Derecha: CTA -->
+        <a
+          href="#contacto"
+          class="shrink-0 whitespace-nowrap inline-flex items-center justify-center px-6 py-3 rounded-full bg-cer-navy hover:bg-cer-blue text-white text-sm font-semibold transition-all shadow-sm"
+        >
+          Lo quiero incluido →
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RED DE PREVENCIÓN (MISMO AZUL DEL VIDEO + VIDEO A COSTADO COMPLETO) ==================== -->
+  <section id="red-prevencion" class="relative w-full bg-[#06182b] scroll-mt-16 text-white overflow-hidden">
+    <!-- Video ocupando todo el costado derecho de borde a borde en desktop -->
+    <div class="relative w-full h-[320px] sm:h-[400px] lg:h-full lg:w-[46%] lg:absolute lg:inset-y-0 lg:right-0">
+      <video
+        src="https://redcomsa.com.ar/img/isovideo.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        class="w-full h-full object-cover object-center block"
+      ></video>
+      <!-- Degradé sutil en el borde izquierdo para fundir el video con el fondo #06182b -->
+      <div class="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#06182b] to-transparent"></div>
+      <div class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#06182b] to-transparent"></div>
+    </div>
+
+    <!-- Contenido a la izquierda -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
+      <div class="w-full lg:w-[54%] lg:pr-10 space-y-6 sm:space-y-8">
+        <!-- Logo y Badge -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <img
+              src="https://redcomsa.com.ar/img/logo-prevencion.svg"
+              alt="Red de prevención"
+              class="h-10 sm:h-12 w-auto object-contain logo-white self-start"
+            />
+            <span class="inline-block self-start sm:self-auto px-3 py-0.5 rounded-full bg-amber-300 text-[#06182b] text-[10px] font-bold uppercase tracking-wider">
+              Nuevo
+            </span>
+          </div>
+          <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] tracking-tight">
+            Tecnología & trabajo <span class="text-cer-cyan">en campo.</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+            Inspecciones técnicas y control en campo para mantener tus edificios bajo norma y respaldar tu gestión con registro visual.
+          </p>
+        </div>
+
+        <!-- Grilla de los 4 Pilares -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Pilar 1 -->
+          <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] transition-colors">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 shrink-0 rounded-lg bg-white/10 text-cer-cyan flex items-center justify-center text-sm font-bold">
+                1
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white mb-1">Inspecciones presenciales</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  3 visitas anuales por consorcio con relevamiento en más de 20 sectores edilicios.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] transition-colors">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 shrink-0 rounded-lg bg-white/10 text-cer-cyan flex items-center justify-center text-sm font-bold">
+                2
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white mb-1">Infraestructura crítica</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Control de tableros eléctricos, salas de máquinas, bombas de agua e instalaciones de gas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] transition-colors">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 shrink-0 rounded-lg bg-white/10 text-cer-cyan flex items-center justify-center text-sm font-bold">
+                3
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white mb-1">Verificación normativa</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Control in situ de obleas reglamentarias (AGC), equipos de incendio y cartelería.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilar 4 -->
+          <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] transition-colors">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 shrink-0 rounded-lg bg-white/10 text-cer-cyan flex items-center justify-center text-sm font-bold">
+                4
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-white mb-1">Registro visual detallado</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Fotografía y clasificación de riesgos o desvíos normativos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA intermedio -->
+        <div class="pt-1">
+          <a
+            href="#contacto"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cer-cyan text-[#06182b] font-bold text-sm hover:brightness-105 transition"
+          >
+            Quiero sumar CERplus a mis consorcios →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN CONTACTO / FORMULARIO ==================== -->
+  <section id="contacto" class="w-full py-14 sm:py-24 px-4 sm:px-6 lg:px-10 bg-mac-bg border-t border-mac-line scroll-mt-16">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+
+      <!-- Columna izquierda -->
+      <div class="lg:col-span-5 lg:pt-8 space-y-5 sm:space-y-6 text-center lg:text-left">
+        <p class="text-xs font-bold uppercase tracking-[0.16em] text-cer-sky">
+          Hablemos
+        </p>
+
+        <h2 class="text-3xl sm:text-[46px] font-bold leading-[1.1] tracking-[-0.025em] text-mac-ink">
+          ¿Tu administración<br />
+          <span class="text-cer-blue">está lista</span>?
+        </h2>
+
+        <p class="text-[15px] sm:text-base text-mac-muted leading-relaxed max-w-md mx-auto lg:mx-0">
+          El primer paso es una conversación. Sin compromisos previos, sin presentaciones genéricas. En el primer contacto ya aportamos valor.
+        </p>
+
+        <ul class="space-y-3 pt-1 text-[14px] inline-block text-left lg:block">
+          <li class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-cer-sky shrink-0"></span>
+            <a href="mailto:info@gestionar.com" class="font-medium text-mac-ink hover:text-cer-blue transition-colors">
+              info@gestionar.com
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-cer-sky shrink-0"></span>
+            <a href="https://wa.me/5491150534654?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20de%20CERplus" target="_blank" rel="noopener noreferrer" class="font-medium text-mac-ink hover:text-cer-blue transition-colors">
+              +54 9 11 5053-4654 · Lun a Vie 9 a 18 hs
+            </a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0"></span>
+            <!-- TODO: VERIFICAR SI LA DIRECCIÓN CORRECTA ES 9B O PISO 10 -->
+            <span class="text-mac-muted">La Pampa 1534, 9B · Belgrano, CABA</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna derecha: Card Formulario simplificado para campaña CERplus -->
+      <div class="lg:col-span-7">
+        <div class="white-card p-6 sm:p-10">
+          <div class="mb-6 sm:mb-7 text-center sm:text-left">
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-mac-ink">
+              Solicitá el primer contacto
+            </h3>
+            <p class="text-sm text-mac-muted mt-1">
+              Te respondemos en menos de 24 horas hábiles.
+            </p>
+          </div>
+
+          <form id="contactForm" class="space-y-4">
+            <!-- Campo oculto para identificar la campaña -->
+            <input type="hidden" name="motivo" value="cerplus" />
+
+            <!-- Nombre y Apellido -->
+            <div>
+              <label for="fNombre" class="block text-xs font-medium text-mac-muted mb-1.5">Nombre y Apellido *</label>
+              <input id="fNombre" name="nombre" type="text" required placeholder="Tu nombre y apellido"
+                class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all" />
+            </div>
+
+            <!-- Celular / Email -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fCelular" class="block text-xs font-medium text-mac-muted mb-1.5">Celular / WhatsApp *</label>
+                <input id="fCelular" name="celular" type="tel" required placeholder="+54 9 11 1234-5678"
+                  class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all" />
+              </div>
+              <div>
+                <label for="fEmail" class="block text-xs font-medium text-mac-muted mb-1.5">Email *</label>
+                <input id="fEmail" name="email" type="email" required placeholder="tu@administracion.com.ar"
+                  class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all" />
+              </div>
+            </div>
+
+            <!-- Nombre de la administración -->
+            <div>
+              <label for="fAdminNombre" class="block text-xs font-medium text-mac-muted mb-1.5">Nombre de la administración *</label>
+              <input id="fAdminNombre" name="adminNombre" type="text" required placeholder="Nombre de tu administración"
+                class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all" />
+            </div>
+
+            <!-- Cantidad de consorcios / Matrícula (opcionales) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fConsorcios" class="block text-xs font-medium text-mac-muted mb-1.5">Cantidad de consorcios</label>
+                <select id="fConsorcios" name="consorcios"
+                  class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all">
+                  <option value="" selected>Opcional</option>
+                  <option value="1-5">1 a 5 consorcios</option>
+                  <option value="6-15">6 a 15 consorcios</option>
+                  <option value="16+">Más de 15 consorcios</option>
+                </select>
+              </div>
+              <div>
+                <label for="fMatricula" class="block text-xs font-medium text-mac-muted mb-1.5">Matrícula RPA <span class="text-slate-400 font-normal">(opcional)</span></label>
+                <input id="fMatricula" name="matricula" type="text" placeholder="Ej: RPA 12345"
+                  class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all" />
+              </div>
+            </div>
+
+            <!-- Consulta opcional -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="fConsulta" class="text-xs font-medium text-mac-muted">Consulta <span class="text-slate-400 font-normal">(opcional)</span></label>
+                <span id="charCount" class="text-[11px] text-slate-400 tabular-nums">0 / 200</span>
+              </div>
+              <textarea id="fConsulta" name="consulta" rows="3" maxlength="200"
+                placeholder="Opcional: ¿alguna duda puntual o mejor horario para contactarte?"
+                class="w-full px-4 py-3 rounded-xl bg-[#f5f7f9] border border-slate-200/80 text-sm text-mac-ink placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-cer-sky focus:ring-2 focus:ring-cer-sky/15 transition-all resize-none"></textarea>
+            </div>
+
+            <!-- Privacidad -->
+            <div class="flex items-start gap-2.5 pt-1">
+              <input id="fPrivacidad" name="privacidad" type="checkbox" required
+                class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cer-blue focus:ring-cer-sky cursor-pointer" />
+              <label for="fPrivacidad" class="text-xs text-mac-muted leading-relaxed cursor-pointer">
+                Acepto que Gestionar utilice mis datos para dar seguimiento comercial conforme al
+                <button type="button" id="openPrivacyBtn" class="font-medium text-cer-blue underline hover:text-mac-ink transition-colors">
+                  Aviso de Privacidad y Protección de Datos Personales
+                </button>.
+              </label>
+            </div>
+
+            <!-- CTA -->
+            <button type="submit"
+              class="w-full py-3.5 rounded-full bg-mac-ink hover:bg-cer-blue text-white font-semibold text-sm transition-all shadow-sm cursor-pointer">
+              Solicitar propuesta CERplus
+            </button>
+
+            <div id="formSuccess" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium text-center">
+              ¡Gracias! Recibimos tu solicitud. Te responderemos en menos de 24 horas hábiles.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="w-full bg-white border-t border-mac-line py-8 px-6 text-xs text-mac-muted pb-20 sm:pb-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+        <img
+          src="https://redcomsa.com.ar/img/logo-gestionar.svg"
+          alt="Gestionar"
+          class="h-7 w-auto object-contain"
+        />
+        <span class="hidden sm:inline text-slate-300">|</span>
+        <span>Consorcio en Regla · CERplus</span>
+      </div>
+      <!-- TODO: VERIFICAR SI LA DIRECCIÓN CORRECTA ES 9B O PISO 10 -->
+      <div>La Pampa 1534, 9B · Belgrano, CABA</div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE WHATSAPP ==================== -->
+  <a
+    href="https://wa.me/5491150534654?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20de%20CERplus"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-xl hover:scale-110 transition-all duration-200"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="w-6 h-6 sm:w-7 sm:h-7 fill-current" aria-hidden="true">
+      <path d="M16.004 2.667c-7.36 0-13.337 5.977-13.337 13.337 0 2.352.615 4.648 1.783 6.667l-1.893 6.912 7.072-1.856a13.28 13.28 0 0 0 6.375 1.616h.005c7.36 0 13.337-5.977 13.337-13.339 0-3.563-1.387-6.912-3.904-9.431a13.24 13.24 0 0 0-9.438-3.906zm0 24.443h-.004a11.06 11.06 0 0 1-5.64-1.544l-.405-.24-4.197 1.101 1.12-4.091-.264-.42a11.07 11.07 0 0 1-1.696-5.912c0-6.117 4.976-11.093 11.093-11.093 2.963 0 5.747 1.155 7.84 3.251a11.02 11.02 0 0 1 3.248 7.845c0 6.117-4.976 11.093-11.095 11.093zm6.085-8.307c-.333-.168-1.973-.973-2.28-1.085-.307-.112-.528-.168-.752.168-.221.333-.861 1.085-1.056 1.307-.195.224-.389.251-.723.083-.333-.168-1.408-.52-2.683-1.656-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.515.147-.683.149-.149.333-.389.501-.584.165-.195.221-.333.333-.557.112-.221.056-.416-.027-.584-.085-.168-.752-1.811-1.029-2.48-.272-.651-.547-.563-.752-.573l-.64-.011c-.221 0-.584.083-.891.416-.307.336-1.168 1.141-1.168 2.784 0 1.64 1.195 3.227 1.363 3.448.165.224 2.352 3.592 5.699 5.037.797.344 1.419.549 1.901.704.8.253 1.525.219 2.101.133.64-.096 1.973-.808 2.251-1.587.277-.781.277-1.448.195-1.587-.083-.141-.307-.224-.64-.392z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== MODAL PRIVACIDAD ==================== -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/40 backdrop-blur-md">
+    <div class="bg-white rounded-[28px] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-mac-line">
+        <div>
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-cer-sky">
+            Cumplimiento Legal · Ley 25.326
+          </span>
+          <h3 class="font-bold text-xl sm:text-2xl text-mac-ink mt-0.5">
+            Aviso de Privacidad y Protección de Datos
+          </h3>
+        </div>
+        <button type="button" id="closePrivacyBtn" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-mac-bg hover:bg-slate-200 text-mac-ink flex items-center justify-center transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-mac-muted leading-relaxed">
+        <p><strong class="text-mac-ink">1. Responsable del Tratamiento:</strong> Gestionar Soluciones Integrales (en adelante, “Gestionar”), con domicilio en La Pampa 1534, 9°B, Ciudad Autónoma de Buenos Aires, República Argentina, es responsable de los datos personales recabados a través de este sitio web (<strong class="text-mac-ink">gestionar.com.ar</strong>).</p>
+        <p><strong class="text-mac-ink">2. Finalidad de los Datos:</strong> Los datos ingresados en el formulario de contacto serán incorporados a nuestro sistema de gestión comercial (CRM) con la única finalidad de responder tu solicitud, elaborar cotizaciones a medida y brindar asesoramiento sobre nuestros servicios.</p>
+        <p><strong class="text-mac-ink">3. Confidencialidad y Seguridad:</strong> Gestionar no cede, vende ni transfiere tus datos personales a terceros ajenos a la prestación del servicio solicitado, conforme a la Ley N° 25.326 de Protección de los Datos Personales.</p>
+        <p><strong class="text-mac-ink">4. Derechos de Acceso, Rectificación y Supresión:</strong> El titular puede ejercer sus derechos en forma gratuita escribiendo a <a href="mailto:info@gestionar.com" class="font-medium text-cer-blue underline">info@gestionar.com</a>. La Agencia de Acceso a la Información Pública (AAIP) atiende denuncias y reclamos relacionados con el incumplimiento de la Ley N° 25.326.</p>
+      </div>
+
+      <div class="pt-4 border-t border-mac-line flex justify-end">
+        <button type="button" id="acceptPrivacyBtn" class="px-6 py-2.5 rounded-full bg-mac-ink hover:bg-cer-blue text-white font-medium text-sm transition-colors cursor-pointer">
+          Aceptar y continuar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: WAVES ANIMADAS + FORMULARIO ==================== -->
+  <script>
+    // 1. Animación de ondas (Waves) en Canvas
+    (function () {
+      const canvas = document.getElementById('wavesCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, t = 0;
+
+      const waves = [
+        { amp: 38, freq: 0.0042, speed: 0.016, offset: 0,   color: 'rgba(255, 255, 255, 0.07)', yRatio: 0.65 },
+        { amp: 48, freq: 0.0032, speed: 0.011, offset: 2.1, color: 'rgba(186, 230, 253, 0.11)', yRatio: 0.74 },
+        { amp: 30, freq: 0.0055, speed: 0.020, offset: 4.3, color: 'rgba(255, 255, 255, 0.09)', yRatio: 0.82 }
+      ];
+
+      function resize() {
+        width = canvas.width = canvas.parentElement.offsetWidth;
+        height = canvas.height = canvas.parentElement.offsetHeight;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        waves.forEach((w) => {
+          ctx.beginPath();
+          const baseY = height * w.yRatio;
+          ctx.moveTo(0, height);
+
+          for (let x = 0; x <= width; x += 6) {
+            const y = baseY
+              + Math.sin(x * w.freq + t * w.speed + w.offset) * w.amp
+              + Math.cos(x * w.freq * 0.5 - t * w.speed * 0.7) * (w.amp * 0.35);
+            ctx.lineTo(x, y);
+          }
+
+          ctx.lineTo(width, height);
+          ctx.closePath();
+          ctx.fillStyle = w.color;
+          ctx.fill();
+        });
+
+        t += 1;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    // 2. Lógica UI del formulario
+    (function () {
+      const form = document.getElementById('contactForm');
+      const fConsulta = document.getElementById('fConsulta');
+      const charCount = document.getElementById('charCount');
+      const fPrivacidad = document.getElementById('fPrivacidad');
+      const formSuccess = document.getElementById('formSuccess');
+
+      const privacyModal = document.getElementById('privacyModal');
+      const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+      const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+      const acceptPrivacyBtn = document.getElementById('acceptPrivacyBtn');
+
+      fConsulta.addEventListener('input', () => {
+        const len = fConsulta.value.length;
+        charCount.textContent = `${len} / 200`;
+        charCount.classList.toggle('text-cer-blue', len >= 180);
+        charCount.classList.toggle('text-slate-400', len < 180);
+      });
+
+      const toggleModal = (open) => privacyModal.classList.toggle('hidden', !open);
+      openPrivacyBtn.addEventListener('click', () => toggleModal(true));
+      closePrivacyBtn.addEventListener('click', () => toggleModal(false));
+      privacyModal.addEventListener('click', (e) => {
+        if (e.target === privacyModal) toggleModal(false);
+      });
+      acceptPrivacyBtn.addEventListener('click', () => {
+        fPrivacidad.checked = true;
+        toggleModal(false);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        // TODO: REEMPLAZAR POR LA URL DE TU APPS SCRIPT / ENDPOINT PARA GUARDAR LOS LEADS EN SHEETS O CRM
+        // Ejemplo:
+        // const ENDPOINT_URL = 'https://script.google.com/macros/s/TU_ID/exec';
+        // await fetch(ENDPOINT_URL, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+
+        formSuccess.classList.remove('hidden');
+        form.reset();
+        charCount.textContent = '0 / 200';
+        setTimeout(() => formSuccess.classList.add('hidden'), 6000);
+      });
+    })();
+  </script>
+</body>
+</html>
