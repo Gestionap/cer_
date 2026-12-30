@@ -824,7 +824,7 @@
       draw();
     })();
 
-    // 2. Lógica UI del formulario
+    // 2. Lógica UI del formulario + envío a Google Sheets
     (function () {
       const form = document.getElementById('contactForm');
       const fConsulta = document.getElementById('fConsulta');
@@ -836,6 +836,8 @@
       const openPrivacyBtn = document.getElementById('openPrivacyBtn');
       const closePrivacyBtn = document.getElementById('closePrivacyBtn');
       const acceptPrivacyBtn = document.getElementById('acceptPrivacyBtn');
+
+      const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbzxTxeMO8SqWjyj-nEf_gaUFsep6p4AySuZ_c8vRNCIGxwT6NY1cMhC5BVRVql7eVyuww/exec';
 
       fConsulta.addEventListener('input', () => {
         const len = fConsulta.value.length;
@@ -862,15 +864,28 @@
           return;
         }
 
-        // TODO: REEMPLAZAR POR LA URL DE TU APPS SCRIPT / ENDPOINT PARA GUARDAR LOS LEADS EN SHEETS O CRM
-        // Ejemplo:
-        // const ENDPOINT_URL = 'https://script.google.com/macros/s/TU_ID/exec';
-        // await fetch(ENDPOINT_URL, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
 
-        formSuccess.classList.remove('hidden');
-        form.reset();
-        charCount.textContent = '0 / 200';
-        setTimeout(() => formSuccess.classList.add('hidden'), 6000);
+        try {
+          await fetch(ENDPOINT_URL, {
+            method: 'POST',
+            body: new FormData(form),
+            mode: 'no-cors'
+          });
+
+          formSuccess.classList.remove('hidden');
+          form.reset();
+          charCount.textContent = '0 / 200';
+          setTimeout(() => formSuccess.classList.add('hidden'), 6000);
+        } catch (error) {
+          alert('Hubo un problema al enviar la solicitud. Por favor, escribinos por WhatsApp.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
       });
     })();
   </script>
