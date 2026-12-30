@@ -455,27 +455,12 @@
     </div>
   </section>
 
-  <!-- ==================== RED DE PREVENCIÓN (MISMO AZUL DEL VIDEO + VIDEO A COSTADO COMPLETO) ==================== -->
+  <!-- ==================== RED DE PREVENCIÓN (FULL WIDTH + VIDEO COMPLETO SIN RECORTES) ==================== -->
   <section id="red-prevencion" class="relative w-full bg-[#06182b] scroll-mt-16 text-white overflow-hidden">
-    <!-- Video ocupando todo el costado derecho de borde a borde en desktop -->
-    <div class="relative w-full h-[320px] sm:h-[400px] lg:h-full lg:w-[46%] lg:absolute lg:inset-y-0 lg:right-0">
-      <video
-        src="https://redcomsa.com.ar/img/isovideo.mp4"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="metadata"
-        class="w-full h-full object-cover object-center block"
-      ></video>
-      <!-- Degradé sutil en el borde izquierdo para fundir el video con el fondo #06182b -->
-      <div class="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#06182b] to-transparent"></div>
-      <div class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#06182b] to-transparent"></div>
-    </div>
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-center">
 
-    <!-- Contenido a la izquierda -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
-      <div class="w-full lg:w-[54%] lg:pr-10 space-y-6 sm:space-y-8">
+      <!-- Contenido a la izquierda (aprovecha todo el ancho disponible) -->
+      <div class="order-2 lg:order-1 lg:col-span-5 xl:col-span-5 px-6 sm:px-10 lg:pl-14 lg:pr-8 xl:pl-20 py-14 sm:py-16 lg:py-20 space-y-6 sm:space-y-8 relative z-10">
         <!-- Logo y Badge -->
         <div class="space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -491,7 +476,7 @@
           <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] tracking-tight">
             Tecnología & trabajo <span class="text-cer-cyan">en campo.</span>
           </h2>
-          <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
             Inspecciones técnicas y control en campo para mantener tus edificios bajo norma y respaldar tu gestión con registro visual.
           </p>
         </div>
@@ -569,6 +554,23 @@
           </a>
         </div>
       </div>
+
+      <!-- Video completo a la derecha (sin recortes) -->
+      <div class="order-1 lg:order-2 lg:col-span-7 xl:col-span-7 relative w-full flex items-center justify-end bg-[#06182b]">
+        <video
+          src="https://redcomsa.com.ar/img/isovideo.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          class="w-full h-auto max-h-[820px] object-contain object-center lg:object-right block"
+        ></video>
+        <!-- Degradé sutil en el borde izquierdo para fundir el video con el fondo -->
+        <div class="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#06182b] to-transparent"></div>
+        <div class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#06182b] to-transparent"></div>
+      </div>
+
     </div>
   </section>
 
